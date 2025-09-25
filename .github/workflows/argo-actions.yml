@@ -65,7 +65,7 @@ jobs:
                 git config user.email "${{ secrets.GIT_EMAIL }}"
                 git fetch origin
                 git checkout main
-                git reset --hard origin/main   # ✅ reset local to remote
+                git reset --hard origin/main  
                 ls -R
                 sed -i "s+${{ secrets.DOCKERHUB_USERNAME }}/my-app.*+${{ secrets.DOCKERHUB_USERNAME }}/my-app:${{ github.sha }}+g" manifest/deployment.yaml
                 git add manifest/deployment.yaml
