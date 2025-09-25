@@ -67,7 +67,7 @@ jobs:
                 git checkout main
                 git reset --hard origin/main  
                 ls -R
-                sed -i "s+${{ secrets.DOCKERHUB_USERNAME }}/my-app.*+${{ secrets.DOCKERHUB_USERNAME }}/my-app:${{ github.sha }}+g" manifest/deployment.yaml
+                sed -i "s|image: ${{ secrets.DOCKERHUB_USERNAME }}/my-app:.*|image: ${{ secrets.DOCKERHUB_USERNAME }}/my-app:${{ github.sha }}|g" manifest/deployment.yaml
                 git add manifest/deployment.yaml
                 git commit -m "Update image to my-app:${{ github.sha }}" || echo "No changes"
                 git push origin main
